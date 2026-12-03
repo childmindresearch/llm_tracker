@@ -4,6 +4,16 @@
 # Local test notebooks (private data - do not commit)
 tutorial_local.ipynb
 
+# Generated tutorial data and run outputs
+/tutorial_data/
+/research_results/
+/discovery_outputs/
+/jev_results/
+/tutorials/tutorial_data/
+/tutorials/research_results/
+/tutorials/discovery_outputs/
+/tutorials/jev_results/
+
 # Ruff tmp files
 .ruff_cache
 
@@ -130,6 +140,7 @@ celerybeat.pid
 
 # Environments
 .env
+openrouter_api.env
 .venv
 env/
 venv/

@@ -65,8 +65,20 @@ Model requests require your own API key and available provider credits.
 The main tutorial's setup is a single command in Colab or local Jupyter:
 
 ```python
-%pip install "llm-tracker @ https://github.com/childmindresearch/llm_tracker/archive/refs/heads/main.zip"
+%pip install -q "llm-tracker @ https://github.com/childmindresearch/llm_tracker/archive/refs/heads/main.zip"
 ```
+
+Notebook installation commands use `-q` to hide routine installation logs, not
+analysis results. Warnings and errors remain visible; remove `-q` for detailed
+installation output.
+
+At the top of the main tutorial, **EDIT: Where is your data?** has one choice:
+`data_mode = "DEMO"`, `"UPLOAD"` (Colab), `"DRIVE"` (Colab), or `"LOCAL"` (your
+computer in local Jupyter). Set `input_data` and `codebook_path` immediately below
+for DRIVE or LOCAL; those paths are ignored for DEMO and UPLOAD. Routing happens
+automatically afterward. All modes feed the same downstream workflow, and human
+coding reuses the selected source by default. The synthetic reference is only
+for DEMO.
 
 Use Python 3.11–3.13. Restart the kernel/session if prompted after installation.
 GitHub installation URLs use upstream `main`. To test an unpublished local
