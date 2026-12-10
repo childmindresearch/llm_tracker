@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Documentation, tutorials, and API reference for LLM Tracker.">
+    <title>LLM Tracker — Documentation</title>
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="LLM Tracker home">LLM Tracker</a>
+        <nav aria-label="Main navigation">
+          <a href="#tutorials">Tutorials</a>
+          <a href="#examples">Figures</a>
+          <a href="api/index.html">API reference</a>
+          <a href="https://github.com/frey-perez/pychometrics">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Open-source research toolkit</p>
+            <h1>Understand psychological constructs in text.</h1>
+            <p class="lead">
+              LLM Tracker identifies constructs, returns supporting quotes, and
+              helps compare model coding with human coding.
+            </p>
+            <p class="beta-note">
+              <strong>Beta:</strong> review extracted quotes and validate results
+              against human coding for your dataset.
+            </p>
+            <div class="actions">
+              <a class="button button-primary" href="tutorials/tutorial.html">Start with the main tutorial</a>
+              <a class="button button-secondary" href="#tutorials">Browse all tutorials</a>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <img src="assets/workflow.png" alt="Five-step workflow: provide text and a codebook, run an LLM, load human coding, compute reliability, and compare results." fetchpriority="high">
+            <figcaption>A practical workflow from text coding to reliability checks.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section container" id="tutorials" aria-labelledby="tutorials-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Learn by doing</p>
+          <h2 id="tutorials-heading">Choose a tutorial</h2>
+          <p>Read the rendered guide, download its notebook, or open it in Google Colab.</p>
+        </div>
+        <div class="tutorial-grid">
+          <article class="tutorial-card featured">
+            <p class="card-label">Start here</p>
+            <h3>Main workflow</h3>
+            <p>Code text with a codebook, compare quotes or presence with human coding, and review summary metrics.</p>
+            <div class="card-links">
+              <a href="tutorials/tutorial.html">Read tutorial</a>
+              <a href="tutorials/tutorial.ipynb" download>Download notebook</a>
+              <a href="https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/tutorial.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab</a>
+            </div>
+          </article>
+          <article class="tutorial-card">
+            <h3>Construct discovery</h3>
+            <p>Discover candidate constructs, refine groups and definitions, and build a codebook from text.</p>
+            <div class="card-links">
+              <a href="tutorials/discovery_tutorial.html">Read tutorial</a>
+              <a href="tutorials/discovery_tutorial.ipynb" download>Download notebook</a>
+              <a href="https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/discovery_tutorial.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab</a>
+            </div>
+          </article>
+          <article class="tutorial-card">
+            <h3>Text descriptives</h3>
+            <p>Explore document length, vocabulary, readability, and sentence patterns locally, without LLM calls.</p>
+            <div class="card-links">
+              <a href="tutorials/text_descriptives_tutorial.html">Read tutorial</a>
+              <a href="tutorials/text_descriptives_tutorial.ipynb" download>Download notebook</a>
+              <a href="https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/text_descriptives_tutorial.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab</a>
+            </div>
+          </article>
+          <article class="tutorial-card">
+            <h3>Embeddings map</h3>
+            <p>Map coded quotes and visually inspect similarities and overlap between constructs.</p>
+            <div class="card-links">
+              <a href="tutorials/embeddings_tutorial.html">Read tutorial</a>
+              <a href="tutorials/embeddings_tutorial.ipynb" download>Download notebook</a>
+              <a href="https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/embeddings_tutorial.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab</a>
+            </div>
+          </article>
+          <article class="tutorial-card">
+            <h3>Anonymization</h3>
+            <p>Remove identifying information locally before sending text to an LLM provider.</p>
+            <div class="card-links">
+              <a href="tutorials/anonymization_tutorial.html">Read tutorial</a>
+              <a href="tutorials/anonymization_tutorial.ipynb" download>Download notebook</a>
+              <a href="https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/anonymization_tutorial.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab</a>
+            </div>
+          </article>
+          <article class="tutorial-card">
+            <p class="card-label">Experimental</p>
+            <h3>JEV classification</h3>
+            <p>Explore an alternative binary and multilabel classification workflow using the JEV API.</p>
+            <div class="card-links">
+              <a href="tutorials/jev_tutorial.html">Read tutorial</a>
+              <a href="tutorials/jev_tutorial.ipynb" download>Download notebook</a>
+              <a href="https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/jev_tutorial.ipynb" target="_blank" rel="noopener noreferrer">Open in Colab</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section examples-section" id="examples" aria-labelledby="examples-heading">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">A few examples</p>
+            <h2 id="examples-heading">From coded text to visual insight</h2>
+          </div>
+          <div class="figure-grid">
+            <figure class="example-figure">
+              <img src="assets/construct_demo.png" alt="Example sentence with spans highlighted and labeled for several psychological constructs." loading="lazy">
+              <figcaption>Example of construct labels and supporting text spans.</figcaption>
+            </figure>
+            <figure class="example-figure">
+              <img src="assets/embeddings_map.png" alt="Scatter plot of coded quotes grouped by psychological construct." loading="lazy">
+              <figcaption>An embeddings map groups semantically similar coded quotes.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="api-section">
+        <div class="container api-callout">
+          <div>
+            <p class="eyebrow">For developers</p>
+            <h2>Need the details?</h2>
+            <p>Browse the generated Python API reference or explore the source on GitHub.</p>
+          </div>
+          <div class="actions">
+            <a class="button button-primary" href="api/index.html">Python API reference</a>
+            <a class="button button-secondary" href="https://github.com/frey-perez/pychometrics" target="_blank" rel="noopener noreferrer">View repository</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>LLM Tracker · Open-source research software · Beta</p>
+        <a href="https://github.com/frey-perez/pychometrics">View on GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -45,6 +45,10 @@ pytest-cov = "^5.0"
 deptry = "^0.23"
 pandas-stubs = "^2.0"
 
+[tool.poetry.group.docs.dependencies]
+nbconvert = "^7.16"
+pdoc = "^15.0"
+
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
