@@ -33,17 +33,22 @@ def tutorial_function(cell_id, name, namespace):
 
 
 @pytest.mark.parametrize(
-    "level,metric,cutoff",
-    [("quotes", "jaccard", 0.45), ("binary_presence", "cohens_kappa", 0.4)],
+    "level,metric,cutoff,summary_jaccard_threshold",
+    [
+        ("quotes", "jaccard", 0.45, 0.45),
+        ("quotes", "jaccard", 0.6, 0.6),
+        ("binary_presence", "cohens_kappa", 0.4, None),
+    ],
 )
 def test_tutorial_flags_only_defined_scores_strictly_below_cutoff(
-    level, metric, cutoff, capsys
+    level, metric, cutoff, summary_jaccard_threshold, capsys
 ):
     saved = {}
     settings = {}
     namespace = {
         "pd": pd,
         "comparison_level": level,
+        "summary_jaccard_threshold": summary_jaccard_threshold,
         "review_scores": pd.DataFrame(
             {
                 "construct": ["below", "boundary", "above", "undefined", "Overall"],

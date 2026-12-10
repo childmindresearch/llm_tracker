@@ -10,6 +10,7 @@ from llm_tracker.comparison import (
     LLMTrackerComparer,
     compute_pr_auc,
     compute_summary_tables,
+    format_concatenated,
 )
 from llm_tracker.models import AnalysisResult, ConstructInstance
 
@@ -227,3 +228,92 @@ def test_compute_summary_tables_returns_core_metrics() -> None:
     assert overall["pabak"] == pytest.approx(-0.3333)
     assert overall["pr_auc"] == 1.0
     assert "Overall" in set(weighted["construct"])
+
+
+def test_format_concatenated_counts_jaccard_threshold_matches() -> None:
+    pooled = pd.DataFrame(
+        [
+            {
+                "construct": "exact",
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "jaccard": 0.45,
+                "n_docs": 1,
+                "p5": 0,
+                "p95": 1,
+            },
+            {
+                "construct": "mid",
+                "tp": 1,
+                "fp": 1,
+                "fn": 0,
+                "jaccard": 0.46,
+                "n_docs": 1,
+                "p5": 0,
+                "p95": 1,
+            },
+            {
+                "construct": "high",
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "jaccard": 0.9,
+                "n_docs": 1,
+                "p5": 0,
+                "p95": 1,
+            },
+            {
+                "construct": "undefined",
+                "tp": 1,
+                "fp": 1,
+                "fn": 0,
+                "jaccard": None,
+                "n_docs": 1,
+                "p5": 0,
+                "p95": 1,
+            },
+            {
+                "construct": "Overall",
+                "tp": 4,
+                "fp": 2,
+                "fn": 0,
+                "jaccard": 0.67,
+                "n_docs": 1,
+                "p5": 0,
+                "p95": 1,
+            },
+        ]
+    )
+
+    default_threshold = format_concatenated(pooled, metrics=[], min_count=2)
+    custom_threshold = format_concatenated(
+        pooled, metrics=[], min_count=2, jaccard_threshold=0.5
+    )
+    count_column = "constructs_above_jaccard_threshold"
+
+    assert default_threshold.loc[
+        default_threshold["construct"] == "Overall", count_column
+    ].item() == 2
+    assert default_threshold.loc[
+        default_threshold["construct"].str.startswith("Overall (count"), count_column
+    ].item() == 1
+    assert default_threshold.loc[
+        default_threshold["construct"] == "exact", count_column
+    ].item() == ""
+    assert custom_threshold.loc[
+        custom_threshold["construct"] == "Overall", count_column
+    ].item() == 1
+    assert custom_threshold.loc[
+        custom_threshold["construct"].str.startswith("Overall (count"), count_column
+    ].item() == 0
+    assert default_threshold.attrs["summary_jaccard_threshold"] == 0.45
+    assert custom_threshold.attrs["summary_jaccard_threshold"] == 0.5
+
+
+@pytest.mark.parametrize("threshold", [-0.01, 1.01, float("nan"), float("inf")])
+def test_format_concatenated_rejects_invalid_jaccard_threshold(
+    threshold: float,
+) -> None:
+    with pytest.raises(ValueError, match="jaccard_threshold"):
+        format_concatenated(pd.DataFrame(), jaccard_threshold=threshold)

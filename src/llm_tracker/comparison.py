@@ -1133,6 +1133,7 @@ def format_concatenated(
     *,
     metrics: list[str] | None = None,
     min_count: int = 10,
+    jaccard_threshold: float = 0.45,
 ) -> pd.DataFrame:
     """Format construct metrics and two across-construct summary rows.
 
@@ -1157,17 +1158,24 @@ def format_concatenated(
         min_count: Nonnegative integer cutoff on tp + fp + fn, inclusive.
             Defaults to 10. This filters only the second summary, not construct
             rows or the first summary. The extra count column displays this sum.
+        jaccard_threshold: Count constructs whose Jaccard value is strictly
+            greater than this threshold in the summary rows. Must be between 0
+            and 1, inclusive. Defaults to 0.45.
 
     Returns:
     -------
         A new display DataFrame. Construct rows retain two-decimal metrics;
         Overall and Overall (count >= cutoff; n = qualifying constructs) contain
         distribution strings. Undefined distributions display '-', and sample
-        SD with one value displays 'N/A'. Numeric input and pooled metrics are
-        unchanged. This formatter does not automatically save a separate CSV.
+        SD with one value displays 'N/A'. The
+        ``constructs_above_jaccard_threshold`` column counts qualifying
+        constructs in each summary row and is blank on individual rows. Numeric
+        input and pooled metrics are unchanged. This formatter does not
+        automatically save a separate CSV. The chosen threshold is stored in
+        ``DataFrame.attrs["summary_jaccard_threshold"]``.
 
     """
-    from numbers import Integral
+    from numbers import Integral, Real
 
     if (
         isinstance(min_count, bool)
@@ -1175,6 +1183,13 @@ def format_concatenated(
         or min_count < 0
     ):
         raise ValueError("min_count must be a nonnegative integer, e.g. 10.")
+    if (
+        isinstance(jaccard_threshold, bool)
+        or not isinstance(jaccard_threshold, Real)
+        or not np.isfinite(jaccard_threshold)
+        or not 0 <= jaccard_threshold <= 1
+    ):
+        raise ValueError("jaccard_threshold must be between 0 and 1.")
     available_metrics = [*METRICS, "pr_auc"]
     if isinstance(metrics, str):
         raise TypeError("metrics must be a list of names, e.g. ['f1', 'pr_auc'].")
@@ -1194,6 +1209,10 @@ def format_concatenated(
         pd.to_numeric, errors="coerce"
     )
     constructs["count"] = numeric_counts.sum(axis=1, min_count=3)
+    jaccard_values = pd.to_numeric(constructs["jaccard"], errors="coerce").replace(
+        [np.inf, -np.inf], np.nan
+    )
+    constructs["jaccard_above_threshold"] = jaccard_values > jaccard_threshold
     overall_docs = pd.to_numeric(overall["n_docs"], errors="coerce").dropna()
     if not overall_docs.empty:
         multi_transcript = overall_docs.max() > 1
@@ -1218,6 +1237,9 @@ def format_concatenated(
     def summary(frame: pd.DataFrame, label: str) -> dict:
         row = {column: "" for column in display.columns}
         row["construct"] = label
+        row["constructs_above_jaccard_threshold"] = int(
+            frame["jaccard_above_threshold"].sum()
+        )
         for column in count_columns:
             dist = _format_distribution(frame[column])
             if multi_transcript:
@@ -1230,6 +1252,7 @@ def format_concatenated(
         return row
 
     qualifying = constructs[constructs["count"] >= min_count]
+    display["constructs_above_jaccard_threshold"] = ""
     summaries = pd.DataFrame(
         [
             summary(constructs, "Overall"),
@@ -1242,6 +1265,7 @@ def format_concatenated(
     out.attrs = dict(concatenated.attrs)
     out.attrs.update(
         summary_min_count=int(min_count),
+        summary_jaccard_threshold=float(jaccard_threshold),
         summary_weighting="equal_per_construct",
         summary_n_constructs=len(constructs),
         summary_n_qualifying_constructs=len(qualifying),
