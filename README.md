@@ -29,10 +29,9 @@ repository before opening them in Colab.
 | [Discovery](tutorials/discovery_tutorial.ipynb) | Discover constructs, merge names, edit/filter groups, reevaluate definitions, export quotes and summaries, and build a codebook | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/discovery_tutorial.ipynb) |
 | [Anonymization](tutorials/anonymization_tutorial.ipynb) | Remove identifying information locally with [anonymize-pii](https://github.com/childmindresearch/anonymize-pii) before sending text to a model | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/anonymization_tutorial.ipynb) |
 | [Embeddings map](tutorials/embeddings_tutorial.ipynb) | Map coded quotes and inspect overlap between constructs | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/embeddings_tutorial.ipynb) |
-| [JEV classification](tutorials/jev_tutorial_v2.ipynb) | Alternative binary and multilabel detection through OpenRouter's alpha Decisions API | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/jev_tutorial.ipynb) |
+| [JEV classification](tutorials/jev_tutorial.ipynb) | Alternative binary and multilabel detection through OpenRouter's alpha Decisions API | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/jev_tutorial.ipynb) |
 
-The earlier [JEV sentence-to-transcript walkthrough](tutorials/jev_tutorial_v1.ipynb)
-is also available ([Open in Colab](https://colab.research.google.com/github/childmindresearch/llm_tracker/blob/main/tutorials/jev_tutorial_v1.ipynb)). Each supplementary tutorial explains its own dependencies and
+Each supplementary tutorial explains its own dependencies and
 settings. The main tutorial focuses on ordinary encoding calls; the package's
 optional asynchronous batch API is described below.
 
