@@ -1,0 +1,25 @@
+name: Coding tool
+
+permissions:
+  contents: read
+
+on:
+  push:
+    paths: ["tools/coding_tool/**"]
+  pull_request:
+    paths: ["tools/coding_tool/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests
+        working-directory: tools/coding_tool
+        run: node --test "test/*.test.mjs"
+      - name: Built page is up to date
+        working-directory: tools/coding_tool
+        run: node build.mjs && git diff --exit-code coding_tool.html
