@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding tool</title>
+<!--CSS-->
+</head>
+<body>
+<header>
+  <span class="title">Coding tool</span>
+  <span class="pname" id="pname"></span>
+  <div class="seg tabs" id="tabs"><button data-tab="project">Project</button><button data-tab="code">Code</button><button data-tab="adjudicate">Adjudicate</button></div>
+  <div id="hdr"></div>
+</header>
+<div id="warn" class="warn" hidden>This browser cannot keep your progress on its own. Download your work often so nothing is lost.</div>
+<section class="tab" id="tab-project" hidden></section>
+<section class="tab" id="tab-code" hidden></section>
+<section class="tab" id="tab-adjudicate" hidden></section>
+<div id="toast"></div>
+<input type="file" id="shellProjectFile" accept=".json,application/json" hidden>
+<script id="project" type="application/json">null</script>
+<!--JS-->
+</body>
+</html>

@@ -277,6 +277,15 @@ Choose the comparison that matches your human data:
 | Quote matching | Human-highlighted passages and LLM-extracted quotes | Yes, to match quotes |
 | Binary presence | Whether each construct appeared in each document; especially short texts and wide human ratings | No |
 
+### Collect and adjudicate human coding
+
+To collect the human coding in the first place, [`tools/coding_tool`](tools/coding_tool/README.md)
+is a single HTML file that runs offline in the browser: set up the texts and the
+codebook, assign document ranges to coders, let each coder mark passages, then
+measure agreement and adjudicate passage by passage. Its marks export
+(`doc_id, coder, construct, start, end, quote`) has the passages and quotes the
+comparisons below use.
+
 ### Short texts and wide human ratings
 
 Wide files have one row per document and complete ratings for every codebook
